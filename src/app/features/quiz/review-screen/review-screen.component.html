@@ -1,0 +1,25 @@
+<div class="review-container">
+  <h2>Revisión del Examen</h2>
+  <div class="grid-layout">
+    @for (question of questions(); track question.id; let i = $index) {
+      <button
+        class="review-card"
+        [class.answered]="isAnswered(question.id)"
+        (click)="goToQuestion(i)"
+      >
+        <span class="question-number">Pregunta {{ i + 1 }}</span>
+        <span class="status-indicator">
+          @if (isAnswered(question.id)) {
+            Respondida
+          } @else {
+            Sin responder
+          }
+        </span>
+      </button>
+    }
+  </div>
+
+  <div class="action-bar">
+    <button class="submit-btn" (click)="submit()">TERMINAR Y CORREGIR</button>
+  </div>
+</div>

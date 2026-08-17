@@ -1,0 +1,30 @@
+<div class="card" role="region" [attr.aria-label]="'Pregunta ' + question().id">
+  <h2 class="question-text">{{ question().text }}</h2>
+
+  <!-- Image placeholder if we had images -->
+  @if (question().imageUrl) {
+    <div class="image-container">
+      <img
+        [ngSrc]="question().imageUrl!"
+        width="400"
+        height="300"
+        alt="Imagen ilustrativa de la pregunta"
+        priority
+      />
+    </div>
+  }
+
+  <div class="options-container">
+    @for (option of question().options; track $index) {
+      <button
+        class="option-btn"
+        [class.selected]="selectedOptionIndex() === $index"
+        (click)="onSelect($index)"
+        [attr.aria-pressed]="selectedOptionIndex() === $index"
+      >
+        <span class="option-letter">{{ ['A', 'B', 'C'][$index] }})</span>
+        <span class="option-text">{{ option }}</span>
+      </button>
+    }
+  </div>
+</div>

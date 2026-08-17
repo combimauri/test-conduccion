@@ -1,0 +1,46 @@
+@if (results()) {
+  <div class="results-container">
+    <div class="score-card" [class.passed]="results()?.passed">
+      <h1>{{ results()?.passed ? '¡ENHORABUENA! HAS APROBADO' : 'NO APTO' }}</h1>
+      <div class="score-details">
+        <p>
+          Aciertos: <strong>{{ results()?.correctCount }}</strong>
+        </p>
+        <p>
+          Fallos: <strong>{{ results()?.incorrectCount }}</strong>
+        </p>
+      </div>
+      <p class="final-score">{{ results()?.scorePercentage | number: '1.0-0' }}%</p>
+    </div>
+
+    <div class="review-list">
+      @for (question of questions(); track question.id) {
+        <div class="result-item" [class.correct]="isCorrect(question.id)">
+          <div class="result-header">
+            <span class="q-icon">{{ isCorrect(question.id) ? '✓' : '✗' }}</span>
+            <h3>{{ question.text }}</h3>
+          </div>
+          <div class="result-answer">
+            <p>
+              Tu respuesta:
+              <span
+                [class.text-correct]="isCorrect(question.id)"
+                [class.text-incorrect]="!isCorrect(question.id)"
+              >
+                {{ question.options[answers().get(question.id)!] }}
+              </span>
+            </p>
+            @if (!isCorrect(question.id)) {
+              <p class="correct-answer">
+                Respuesta correcta: {{ question.options[question.correctOptionIndex] }}
+              </p>
+              <p class="explanation">{{ question.explanation }}</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <button class="restart-btn" (click)="restart()">INTENTAR DE NUEVO</button>
+  </div>
+}

@@ -1,0 +1,8 @@
+export interface Question {
+  id: number;
+  text: string;
+  options: string[];
+  correctOptionIndex: number;
+  imageUrl?: string;
+  explanation?: string;
+}

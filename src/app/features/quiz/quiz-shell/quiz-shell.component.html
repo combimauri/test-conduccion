@@ -1,0 +1,52 @@
+<div class="shell-container">
+  @switch (status()) {
+    @case ('intro') {
+      <div class="intro-screen">
+        <h1>Examen de Conducir</h1>
+        <p>Prueba teórica oficial (Simulación)</p>
+        <div class="info-box">
+          <p>📝 <strong>10 Preguntas</strong></p>
+          <p>⏱️ <strong>Sin límite de tiempo</strong></p>
+          <p>✅ <strong>Máximo 1 fallo para aprobar</strong></p>
+        </div>
+        <button class="start-btn" (click)="startQuiz()">COMENZAR EXAMEN</button>
+      </div>
+    }
+
+    @case ('active') {
+      <div class="quiz-header">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="(currentIndex() / 10) * 100"></div>
+        </div>
+        <span class="badget">Pregunta {{ currentIndex() + 1 }} / 10</span>
+      </div>
+
+      <app-question-card
+        [question]="currentQuestion()"
+        [selectedOptionIndex]="currentAnswer"
+        (selectOption)="onOptionSelected($event)"
+      >
+      </app-question-card>
+
+      <div class="navigation-controls">
+        <button class="nav-btn secondary" [disabled]="currentIndex() === 0" (click)="prev()">
+          Anterior
+        </button>
+
+        @if (currentIndex() === 9) {
+          <button class="nav-btn primary" (click)="goToReview()">Revisar</button>
+        } @else {
+          <button class="nav-btn primary" (click)="next()">Siguiente</button>
+        }
+      </div>
+    }
+
+    @case ('review') {
+      <app-review-screen></app-review-screen>
+    }
+
+    @case ('results') {
+      <app-results-screen></app-results-screen>
+    }
+  }
+</div>
